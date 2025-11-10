@@ -29,17 +29,17 @@
    
     <div class="game" id="game">
   
-        <svg class="connectors" viewBox="0 0 250 250" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <svg class="connectors" viewBox="0 0 250 250" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
    
-    <line x1="125" y1="40"   x2="40"  y2="210" stroke="rgba(255,255,255,0.45)" stroke-width="8" stroke-linecap="round"/>
-    <line x1="125" y1="40"   x2="210" y2="210" stroke="rgba(255,255,255,0.45)" stroke-width="8" stroke-linecap="round"/>
-    <line x1="40"  y1="210"  x2="210" y2="210" stroke="rgba(255,255,255,0.45)" stroke-width="8" stroke-linecap="round"/>
+    <line x1="125" y1="40"   x2="40"  y2="210" stroke="rgba(0, 0, 0, 0.5)" stroke-width="8" stroke-linecap="round"/>
+    <line x1="125" y1="40"   x2="210" y2="210" stroke="rgba(0, 0, 0, 0.5)" stroke-width="8" stroke-linecap="round"/>
+    <line x1="40"  y1="210"  x2="210" y2="210" stroke="rgba(0, 0, 0, 0.5)" stroke-width="8" stroke-linecap="round"/>
   </svg>
 
-  <div class="circle rock" data-choice="rock">✊</div>
-  <div class="circle paper" data-choice="paper">✋</div>
-  <div class="circle scissors" data-choice="scissors">✌️</div>
-  <div class="middle-line"></div> <!-- ✅ Added line -->
+  <div class="circle rock" data-choice="rock">👊🏿</div>
+  <div class="circle paper" data-choice="paper">✋🏿</div>
+  <div class="circle scissors" data-choice="scissors">✌🏿</div>
+  <!-- <div class="middle-line"></div> -->
 </div>
 
    
@@ -62,12 +62,26 @@
     </div>
 
    
-    <div class="hurray-screen" id="hurrayScreen">
-      <div class="trophy">🏆</div>
-      <h1>HURRAY!!</h1>
-      <p>YOU WON THE GAME</p>
-      <button id="playAgainHurray">PLAY AGAIN</button>
-    </div>
+    <!-- 🎉 Hurray Screen -->
+<div class="hurray-screen" id="hurrayScreen">
+  <div class="stars">
+    <span class="star star1">★</span>
+    <span class="star star2">★</span>
+    <span class="star star3">★</span>
+    <span class="star star4">★</span>
+    <span class="star star5">★</span>
+    <span class="star star6">★</span>
+    <span class="star star7">★</span>
+    <span class="star star8">★</span>
+  </div>
+
+  <div class="trophy">🏆</div>
+  <h1>HURRAY!!</h1>
+  <p>YOU WON THE GAME</p>
+  <button id="playAgainHurray">PLAY AGAIN</button>
+</div>
+
+
 
 
     <div class="bottom-buttons">
@@ -80,12 +94,15 @@
       <div class="rules-content">
         <h3>Game Rules</h3>
         <ul>
-          <li>Rock beats Scissors</li>
-          <li>Scissors beat Paper</li>
-          <li>Paper beats Rock</li>
-          <li>If both players choose the same, it’s a tie</li>
+          <li>Rock beats scissors, scissors beat paper, and paper beats rock.</li>
+          <br/>
+          <li>Agree ahead of time whether you’ll count off “rock, paper, scissors, shoot” or just “rock, paper, scissors.”</li>
+          <br/>
+          <li>Use rock, paper, scissors to settle minor decisions or simply play to pass the time</li>
+          <br/>
+          <li>If both players lay down the same hand, each player lays down another hand</li>
         </ul>
-        <button id="closeRules">X</button>
+        <button id="closeRules"><b>X</b></button>
       </div>
     </div>
 

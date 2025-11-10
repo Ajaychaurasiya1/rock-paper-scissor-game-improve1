@@ -80,22 +80,27 @@ body {
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
 }
 
+.connectors {
+  transform: rotate(180deg);
+}
+
+/* Flipped triangle layout */
 .rock {
-  top: 0;
-  left: 85px;
-  border: 10px solid #0074d9;
+  bottom: 170px;
+  left: -30px;
+  border: 15px solid #0074d9; /* blue */
 }
 
 .paper {
-  bottom: 0;
-  left: 0;
-  border: 10px solid #ff851b;
+  top: 175px;
+  left: 70px;
+  border: 15px solid #ff851b; /* orange */
 }
 
 .scissors {
-  bottom: 0;
-  right: 0;
-  border: 10px solid #b10dc9;
+  top: -30px;
+  right: -30px;
+  border: 15px solid #b10dc9; /* purple */
 }
 
 
@@ -125,13 +130,13 @@ body {
 }
 
 .result-text h2 {
-  font-size: 28px;
+  font-size: 50px;
   margin: 0;
 }
 
 .result-text p {
   margin: 5px 0 15px;
-  font-size: 14px;
+  font-size: 25px;
 }
 
 #playAgain {
@@ -145,6 +150,7 @@ body {
 }
 
 
+/* 🎉 Hurray Screen */
 .hurray-screen {
   display: none;
   flex-direction: column;
@@ -153,21 +159,55 @@ body {
   height: 100vh;
   text-align: center;
   color: white;
+  position: relative;
 }
 
 .hurray-screen .trophy {
-  font-size: 100px;
-  margin-bottom: 20px;
+  font-size: 220px;
+  margin-top: -100px;
+  z-index: 2;
 }
 
+/* 🌟 Star container */
+.stars {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  height: 300px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ⭐ Static stars — no twinkle */
+.star {
+  position: absolute;
+  color: #d9d9d9;
+  opacity: 0.9;
+}
+
+/* 🎯 Perfect positions so all are visible */
+.star1 { top: 0px; left: 180px; font-size: 80px; }
+.star2 { top: 40px; left: 60px; font-size: 60px; }
+.star3 { top: 60px; left: 300px; font-size: 90px; }
+.star4 { top: 120px; left: 20px; font-size: 70px; }
+.star5 { top: 150px; left: 350px; font-size: 80px; }
+.star6 { top: 200px; left: 100px; font-size: 55px; }
+.star7 { top: 220px; left: 260px; font-size: 65px; }
+.star8 { top: 100px; left: 200px; font-size: 50px; }
+
+/* 🏆 Text styling */
 .hurray-screen h1 {
   font-size: 48px;
-  margin: 0;
+  margin: 0px 0 0px;
+  font-weight: 800;
 }
 
 .hurray-screen p {
-  font-size: 20px;
-  margin: 10px 0 20px;
+  font-size: 22px;
+  margin-top: 10px;
+  margin-bottom: 10px;
 }
 
 #playAgainHurray {
@@ -175,16 +215,17 @@ body {
   color: #333;
   border: none;
   padding: 12px 25px;
-  border-radius: 5px;
+  border-radius: 6px;
   font-weight: bold;
   cursor: pointer;
 }
 
 
+
 .bottom-buttons {
   position: fixed;
   bottom: 30px;
-  right: 40px;
+  right: 50px;
   display: flex;
   gap: 10px;
 }
@@ -197,6 +238,7 @@ body {
   padding: 10px 20px;
   font-weight: bold;
   cursor: pointer;
+  width: 120px;
 }
 
 
@@ -210,6 +252,7 @@ body {
   border-radius: 10px;
   padding: 20px;
   width: 250px;
+  border: 5px solid white;
 }
 
 .rules-content {
@@ -226,40 +269,134 @@ body {
 
 #closeRules {
   position: absolute;
-  top: -15px;
-  right: -15px;
+  top: -50px;
+  right: -50px;
   background-color: red;
   color: white;
   border: none;
   border-radius: 50%;
-  width: 25px;
-  height: 25px;
+  width: 50px;
+  height: 50px;
   cursor: pointer;
+  border: 5px solid white;
+}
+
+.rules-content ul {
+  list-style: none; /* remove default bullets */
+  padding-left: 0;
+  margin: 0;
+}
+
+.rules-content li {
+  position: relative;
+  padding-left: 25px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+/* create yellow square bullets */
+.rules-content li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  background-color: #FFD700; /* bright yellow */
+  border-radius: 1px; /* slightly rounded corners */
 }
 
 
 
+/* === Highlighting border for picks === */
+.pick {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 60px;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Rock border */
+.pick.rock-border {
+  border: 15px solid #0074d9; /* Blue */
+}
+
+/* Paper border */
+.pick.paper-border {
+  border: 15px solid #ff851b; /* Orange */
+}
+
+/* Scissors border */
+.pick.scissors-border {
+  border: 15px solid #b10dc9; /* Purple */
+}
+
+
+
+
+
+
+/* === WINNER RIPPLE ANIMATION (outside effect) === */
 .winner {
   position: relative;
-  animation: bubble 1.5s ease-in-out infinite;
+  z-index: 1;
 }
 
-@keyframes bubble {
+/* base ripples */
+.winner::before,
+.winner::after,
+.winner span::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(1.2); /* start outside the circle */
+  z-index: -1;
+  animation: outerRipple 1.8s infinite ease-out;
+  opacity: 0.9;
+}
+
+/* three layers of rings */
+.winner::before {
+  width: 100px;
+  height: 100px;
+  background: rgba(2, 91, 2, 0.75);
+}
+
+.winner::after {
+  width: 150px;
+  height: 150px;
+  background: rgba(2, 91, 2, 0.50);
+  animation-delay: 0.3s;
+}
+
+.winner span::before {
+  width: 200px;
+  height: 200px;
+  background: rgba(2, 91, 2, 0.25);
+  animation-delay: 0.6s;
+}
+
+/* animation timing and direction */
+@keyframes outerRipple {
   0% {
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.8);
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
   }
-  50% {
-    box-shadow: 0 0 25px 10px rgba(92, 255, 4, 0.3);
+  60% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0.5;
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    transform: translate(-50%, -50%) scale(1.8);
+    opacity: 0;
   }
 }
-
-
-.pick.winner {
-  background-color: #70ed5c;
-  transform: scale(1.2);
-  transition: transform 5s ease;
-}
-

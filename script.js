@@ -26,14 +26,24 @@ function showResult(userChoice, computerChoice) {
   game.style.display = "none";
   resultScreen.style.display = "flex";
 
-  const icons = { rock: "✊", paper: "✋", scissors: "✌️" };
+  const icons = { rock: "👊🏿", paper: "✋🏿", scissors: "✌🏿" };
 
-  userPickEl.innerHTML = icons[userChoice];
-  computerPickEl.innerHTML = icons[computerChoice];
+userPickEl.innerHTML = `<span>${icons[userChoice]}</span>`;
+computerPickEl.innerHTML = `<span>${icons[computerChoice]}</span>`;
+
 
  
   userPickEl.classList.remove("winner");
   computerPickEl.classList.remove("winner");
+
+    // Removing the old borders first
+  userPickEl.classList.remove("rock-border", "paper-border", "scissors-border");
+  computerPickEl.classList.remove("rock-border", "paper-border", "scissors-border");
+
+  // Adding new borders based on the current choice
+  userPickEl.classList.add(`${userChoice}-border`);
+  computerPickEl.classList.add(`${computerChoice}-border`);
+
 
   const wins = { rock: "scissors", paper: "rock", scissors: "paper" };
 
